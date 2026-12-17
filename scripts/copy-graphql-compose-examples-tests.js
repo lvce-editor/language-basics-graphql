@@ -26,12 +26,7 @@ const getTestName = (rootFolder, line) => {
   )
 }
 
-const getAllTestsInternal = async (
-  allTests,
-  seenHashes,
-  rootFolder,
-  folder,
-) => {
+const getAllTestsInternal = async (allTests, seenHashes, rootFolder, folder) => {
   const dirents = await readdir(folder, { withFileTypes: true })
   for (const dirent of dirents) {
     const filePath = `${folder}/${dirent.name}`
@@ -74,9 +69,7 @@ const main = async () => {
   process.chdir(`${root}/.tmp/graphql-compose-examples`)
   await execaCommand(`git checkout ${COMMIT}`)
   process.chdir(root)
-  const allTests = await getAllTests(
-    `${root}/.tmp/graphql-compose-examples/examples`,
-  )
+  const allTests = await getAllTests(`${root}/.tmp/graphql-compose-examples/examples`)
   for (const test of allTests) {
     await copyFile(test.filePath, test.destinationPath)
   }

@@ -417,14 +417,10 @@ export const tokenizeLine = (line, lineState) => {
         if ((next = part.match(RE_TRIPLE_DOUBLE_QUOTE))) {
           token = TokenType.Punctuation
           state = stack.pop() || State.TopLevelContent
-        } else if (
-          (next = part.match(RE_TRIPLE_QUOTED_STRING_CONTENT_DOUBLE_QUOTES))
-        ) {
+        } else if ((next = part.match(RE_TRIPLE_QUOTED_STRING_CONTENT_DOUBLE_QUOTES))) {
           token = TokenType.String
           state = State.InsideTripleDoubleQuoteString
-        } else if (
-          (next = part.match(RE_TRIPLE_QUOTED_STRING_CONTENT_COMMON))
-        ) {
+        } else if ((next = part.match(RE_TRIPLE_QUOTED_STRING_CONTENT_COMMON))) {
           token = TokenType.String
           state = State.InsideTripleDoubleQuoteString
         } else {
