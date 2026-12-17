@@ -26,12 +26,7 @@ const getTestName = (rootFolder, line) => {
   )
 }
 
-const getAllTestsInternal = async (
-  allTests,
-  seenHashes,
-  rootFolder,
-  folder,
-) => {
+const getAllTestsInternal = async (allTests, seenHashes, rootFolder, folder) => {
   const dirents = await readdir(folder, { withFileTypes: true })
   for (const dirent of dirents) {
     const filePath = `${folder}/${dirent.name}`
